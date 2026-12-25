@@ -1,0 +1,312 @@
+/*
+ * Only loaded with Django 6.1 or later, see `base.html`: it has other stylesheets and markup
+ * for the breadcrumbs, the tools of an object, forms and the lists of permissions.
+ */
+:root {
+    --breadcrumbs-bg: var(--primary);
+}
+
+div.breadcrumbs {
+    background: var(--breadcrumbs-bg);
+    border: none;
+    color: var(--breadcrumbs-fg);
+    padding: 10px 40px;
+}
+
+div.breadcrumbs a:any-link {
+    color: var(--breadcrumbs-link-fg);
+}
+
+div.breadcrumbs a:any-link:hover {
+    color: var(--breadcrumbs-fg);
+}
+
+/* The rule of Django that underlines links counts as one ID. */
+#wrapper #adminmenu a,
+#wrapper #container a {
+    text-decoration: none;
+}
+
+#content .object-tools {
+    float: right;
+    position: relative;
+}
+
+#content .object-tools li {
+    float: left;
+    margin-left: 5px;
+}
+
+#content .aligned .flex-container {
+    align-content: flex-start;
+    align-items: stretch;
+    gap: 0;
+}
+
+#content .aligned .fieldBox {
+    margin-right: 20px;
+}
+
+#content .aligned label,
+#content .aligned legend {
+    box-sizing: content-box;
+    line-height: 1;
+    overflow-wrap: break-word;
+    padding: 4px 10px 0 0;
+    width: 160px;
+}
+
+#content .aligned .form-row > div > label {
+    display: block;
+}
+
+#content .aligned label::after,
+#content .aligned legend::after {
+    content: '';
+    display: inline-block;
+    height: 26px;
+    vertical-align: middle;
+}
+
+#content .aligned .required label,
+#content .aligned label.required,
+#content .aligned legend.required {
+    color: var(--body-fg);
+}
+
+#content .aligned fieldset > div label,
+#content .aligned .vCheckboxLabel {
+    width: auto;
+}
+
+#content .aligned .datetime label,
+#content .aligned .vCheckboxLabel {
+    padding: 0 0 5px 5px;
+}
+
+#content .aligned .datetime label::after,
+#content .aligned .vCheckboxLabel::after {
+    content: none;
+}
+
+/* The choices of a field, one below the other. */
+#content .aligned fieldset > div div label {
+    display: block;
+}
+
+#content .aligned .readonly {
+    margin: 0;
+    padding: 6px 0;
+}
+
+#content .form-row > fieldset {
+    margin-top: 8px;
+}
+
+#content .aligned fieldset > div {
+    width: auto;
+}
+
+/* Django writes the help text and the errors before the field. */
+#content .aligned .flex-container > .help {
+    box-sizing: border-box;
+    flex: 0 0 100%;
+    order: 1;
+}
+
+#content .aligned .flex-container > .errorlist {
+    box-sizing: border-box;
+    flex: 0 0 100%;
+    margin-top: -8px;
+    order: -1;
+    padding-left: 170px;
+}
+
+#content .aligned fieldset .flex-container > .errorlist {
+    margin-top: 0;
+    padding-left: 0;
+}
+
+/* Two fields in a row: the help text doesn't make the first one wider. */
+#content .aligned .fieldBox > .help {
+    min-width: 100%;
+    width: 0;
+    flex-basis: auto;
+}
+
+#content .aligned .field-allowed_languages legend {
+    float: none;
+}
+
+/* A fieldset that folds has a `summary` around its heading. */
+#content .module summary {
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    padding: 8px 12px;
+}
+
+#content .module details[open] > summary {
+    border-bottom: 1px solid #eee;
+}
+
+#content .module summary h2 {
+    display: inline;
+    border: none;
+    padding: 0;
+}
+
+#content .related-widget-wrapper {
+    margin-bottom: 0;
+}
+
+#content .related-widget-wrapper:has(select) {
+    align-items: center;
+}
+
+#content .field-allowed_languages .related-widget-wrapper {
+    display: block;
+}
+
+#content .related-widget-wrapper-link img {
+    height: 13px;
+    width: 13px;
+}
+
+#content p.datetime label {
+    display: inline;
+}
+
+#content .datetimeshortcuts .clock-icon,
+#content .datetimeshortcuts .date-icon {
+    background-size: 16px auto;
+    height: 16px;
+    width: 16px;
+}
+
+#content .datetimeshortcuts button:focus .clock-icon,
+#content .datetimeshortcuts button:hover .clock-icon,
+#content .datetimeshortcuts button:focus .date-icon,
+#content .datetimeshortcuts button:hover .date-icon {
+    background-position: 0 -16px;
+}
+
+#content .inline-deletelink {
+    height: 16px;
+    width: 16px;
+}
+
+#content table tbody th {
+    font-weight: bold;
+}
+
+#content .paginator a[aria-current="page"] {
+    color: var(--body-quiet-color);
+}
+
+#content #changelist .actions label {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+#content #changelist .actions select {
+    border-radius: 4px;
+    height: 24px;
+    margin-left: 10px;
+}
+
+#content #changelist .actions .button {
+    background: var(--body-bg);
+    border-radius: 4px;
+    box-shadow: 0 -15px 20px -10px rgba(0, 0, 0, 0.15) inset;
+    color: var(--body-fg);
+    height: 24px;
+    line-height: 1;
+}
+
+/* The two lists to choose groups and permissions from: `.active` is `:enabled` now, and links are buttons. */
+#content .selector {
+    flex: 0 1 auto;
+    gap: 0;
+}
+
+#content .selector :is(.selector-available-title, .selector-chosen-title) {
+    background: none;
+    border: none;
+    padding: 8px 0;
+}
+
+#content .selector :is(.selector-available-title, .selector-chosen-title) label {
+    color: #222;
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    padding: 0;
+    text-align: center;
+    width: auto;
+}
+
+#content .selector label::after {
+    content: none;
+}
+
+#content .selector .helptext {
+    display: none;
+}
+
+#content .selector .selector-filter {
+    gap: 0;
+}
+
+#content .selector .selector-chooser {
+    margin: 0 5px;
+    width: 22px;
+}
+
+#content .selector :is(.selector-add, .selector-remove):enabled {
+    opacity: 1;
+}
+
+#content .selector :is(.selector-add, .selector-remove)::after {
+    color: #0074a2;
+}
+
+#content .selector :is(.selector-chooseall, .selector-clearall) {
+    background: none;
+    color: #0074a2;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 0;
+}
+
+#content .selector .selector-chooseall::after,
+#content .selector .selector-clearall::before {
+    content: "\f101";
+    font-family: FontAwesome;
+    font-size: 16px;
+    font-weight: 400;
+    margin: 0 .4em;
+    position: relative;
+    top: 1px;
+}
+
+#content .selector .selector-clearall::before {
+    content: "\f100";
+}
+
+@media (max-width: 767px) {
+    #content .aligned legend {
+        float: none;
+    }
+
+    #content .aligned .flex-container > .errorlist {
+        padding-left: 0;
+    }
+}
+
+.calendarbox::backdrop,
+.clockbox::backdrop {
+    background: none;
+}

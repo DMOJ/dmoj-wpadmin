@@ -1,4 +1,4 @@
-from django import template
+from django import VERSION, template
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext_lazy as _
 
@@ -40,4 +40,10 @@ def wpadmin_render_custom_title(context):
         .get('title', context.get('site_title', _('Django site admin')))
 
 register.simple_tag(takes_context=True)(wpadmin_render_custom_title)
+
+
+def wpadmin_is_django_6_1():
+    return VERSION >= (6, 1)
+
+register.simple_tag(wpadmin_is_django_6_1)
 
