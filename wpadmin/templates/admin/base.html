@@ -7,6 +7,7 @@
 {# WP Admin end #}
 <title>{% block title %}{% endblock %}</title>
 <link rel="stylesheet" type="text/css" href="{% block stylesheet %}{% static "admin/css/base.css" %}{% endblock %}" />
+{% wpadmin_is_django_6_1 as is_django_6_1 %}{% if is_django_6_1 %}<link rel="stylesheet" type="text/css" href="{% static "admin/css/widgets.css" %}" />{% endif %}
 {% block extrastyle %}{% endblock %}
 {% if LANGUAGE_BIDI %}<link rel="stylesheet" type="text/css" href="{% block stylesheet_rtl %}{% static "admin/css/rtl.css" %}{% endblock %}" />{% endif %}
 {# WP Admin start #}
@@ -24,6 +25,7 @@
 <script type="text/javascript" src="{% static "wpadmin/js/lib/less.min.js" %}"></script>
 {% else %}
 <link rel="stylesheet" type="text/css" href="{% static "wpadmin/css/wpadmin.css" %}" />
+{% if is_django_6_1 %}<link rel="stylesheet" type="text/css" href="{% static "wpadmin/css/wpadmin.django-6.1.css" %}" />{% endif %}
 <link rel="stylesheet" type="text/css" href="{% static "wpadmin/css/themes/default.css" %}" />
 {% endif %}{% endwith %}
 {# WP Admin end #}
